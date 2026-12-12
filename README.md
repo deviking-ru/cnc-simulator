@@ -61,7 +61,6 @@ cnc_panel/
 ├── machine.py           # Бизнес-логика (Model) — независима от PySide
 ├── form1.ui             # Форма интерфейса (Qt Designer, XML)
 ├── style.qss            # Стили интерфейса
-├── export_project.py    # Утилита экспорта проекта для ИИ
 ├── README.md
 └── LICENSE
 ```
