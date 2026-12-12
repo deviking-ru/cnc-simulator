@@ -1,0 +1,552 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1200</width>
+    <height>700</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>CNC Control Panel</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QMainWindow { background-color: #2d2d2d; }</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QHBoxLayout" name="mainLayout">
+    <property name="spacing">
+     <number>10</number>
+    </property>
+    <property name="leftMargin">
+     <number>10</number>
+    </property>
+    <property name="topMargin">
+     <number>10</number>
+    </property>
+    <property name="rightMargin">
+     <number>10</number>
+    </property>
+    <property name="bottomMargin">
+     <number>10</number>
+    </property>
+    <item>
+     <widget class="QWidget" name="leftPanel" native="true">
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+        <horstretch>3</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+      <layout class="QVBoxLayout" name="leftPanelLayout">
+       <property name="spacing">
+        <number>15</number>
+       </property>
+       <item>
+        <widget class="QWidget" name="droPanel" native="true">
+         <property name="styleSheet">
+          <string notr="true">QWidget#droPanel { background-color: #1e1e1e; border: 2px solid #333333; border-radius: 5px; }</string>
+         </property>
+         <layout class="QHBoxLayout" name="droLayout">
+          <property name="spacing">
+           <number>20</number>
+          </property>
+          <item>
+           <widget class="QWidget" name="xAxisWidget" native="true">
+            <layout class="QVBoxLayout" name="xAxisLayout">
+             <item>
+              <widget class="QLabel" name="label_x_title">
+               <property name="styleSheet">
+                <string notr="true">QLabel { color: #ffffff; font-size: 16px; font-weight: bold; }</string>
+               </property>
+               <property name="text">
+                <string>X AXIS</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignmentFlag::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="label_x">
+               <property name="minimumSize">
+                <size>
+                 <width>150</width>
+                 <height>60</height>
+                </size>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">QLabel { background-color: #000000; color: #00ff00; font-size: 32px; font-weight: bold; font-family: &quot;Consolas&quot;, monospace; padding: 10px; border: 2px solid #333333; border-radius: 5px; }</string>
+               </property>
+               <property name="text">
+                <string>X: 0.000</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignmentFlag::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QWidget" name="yAxisWidget" native="true">
+            <layout class="QVBoxLayout" name="yAxisLayout">
+             <item>
+              <widget class="QLabel" name="label_y_title">
+               <property name="styleSheet">
+                <string notr="true">QLabel { color: #ffffff; font-size: 16px; font-weight: bold; }</string>
+               </property>
+               <property name="text">
+                <string>Y AXIS</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignmentFlag::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="label_y">
+               <property name="minimumSize">
+                <size>
+                 <width>150</width>
+                 <height>60</height>
+                </size>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">QLabel { background-color: #000000; color: #00ff00; font-size: 32px; font-weight: bold; font-family: &quot;Consolas&quot;, monospace; padding: 10px; border: 2px solid #333333; border-radius: 5px; }</string>
+               </property>
+               <property name="text">
+                <string>Y: 0.000</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignmentFlag::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QWidget" name="zAxisWidget" native="true">
+            <layout class="QVBoxLayout" name="zAxisLayout">
+             <item>
+              <widget class="QLabel" name="label_z_title">
+               <property name="styleSheet">
+                <string notr="true">QLabel { color: #ffffff; font-size: 16px; font-weight: bold; }</string>
+               </property>
+               <property name="text">
+                <string>Z AXIS</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignmentFlag::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="label_z">
+               <property name="minimumSize">
+                <size>
+                 <width>150</width>
+                 <height>60</height>
+                </size>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">QLabel { background-color: #000000; color: #00ff00; font-size: 32px; font-weight: bold; font-family: &quot;Consolas&quot;, monospace; padding: 10px; border: 2px solid #333333; border-radius: 5px; }</string>
+               </property>
+               <property name="text">
+                <string>Z: 0.000</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignmentFlag::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QWidget" name="middlePanel" native="true">
+         <layout class="QHBoxLayout" name="middleLayout">
+          <property name="spacing">
+           <number>20</number>
+          </property>
+          <item>
+           <widget class="QWidget" name="jogPanel" native="true">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+              <horstretch>2</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
+            <layout class="QVBoxLayout" name="jogLayout">
+             <item>
+              <widget class="QWidget" name="jogButtonsWidget" native="true">
+               <layout class="QHBoxLayout" name="jogButtonsLayout">
+                <item>
+                 <widget class="QWidget" name="xyButtonsWidget" native="true">
+                  <layout class="QGridLayout" name="xyButtonsLayout">
+                   <property name="spacing">
+                    <number>5</number>
+                   </property>
+                   <item row="0" column="1">
+                    <widget class="QPushButton" name="btn_plus_y">
+                     <property name="minimumSize">
+                      <size>
+                       <width>80</width>
+                       <height>60</height>
+                      </size>
+                     </property>
+                     <property name="styleSheet">
+                      <string notr="true">QPushButton { background-color: #3a3a3a; color: #ffffff; border: 2px solid #555555; border-radius: 5px; font-size: 18px; font-weight: bold; } QPushButton:hover { background-color: #4a4a4a; border-color: #00ff00; } QPushButton:pressed { background-color: #00ff00; color: #000000; }</string>
+                     </property>
+                     <property name="text">
+                      <string>+Y</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="1" column="0">
+                    <widget class="QPushButton" name="btn_minus_x">
+                     <property name="minimumSize">
+                      <size>
+                       <width>80</width>
+                       <height>60</height>
+                      </size>
+                     </property>
+                     <property name="styleSheet">
+                      <string notr="true">QPushButton { background-color: #3a3a3a; color: #ffffff; border: 2px solid #555555; border-radius: 5px; font-size: 18px; font-weight: bold; } QPushButton:hover { background-color: #4a4a4a; border-color: #00ff00; } QPushButton:pressed { background-color: #00ff00; color: #000000; }</string>
+                     </property>
+                     <property name="text">
+                      <string>-X</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="1" column="2">
+                    <widget class="QPushButton" name="btn_plus_x">
+                     <property name="minimumSize">
+                      <size>
+                       <width>80</width>
+                       <height>60</height>
+                      </size>
+                     </property>
+                     <property name="styleSheet">
+                      <string notr="true">QPushButton { background-color: #3a3a3a; color: #ffffff; border: 2px solid #555555; border-radius: 5px; font-size: 18px; font-weight: bold; } QPushButton:hover { background-color: #4a4a4a; border-color: #00ff00; } QPushButton:pressed { background-color: #00ff00; color: #000000; }</string>
+                     </property>
+                     <property name="text">
+                      <string>+X</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="2" column="1">
+                    <widget class="QPushButton" name="btn_minus_y">
+                     <property name="minimumSize">
+                      <size>
+                       <width>80</width>
+                       <height>60</height>
+                      </size>
+                     </property>
+                     <property name="styleSheet">
+                      <string notr="true">QPushButton { background-color: #3a3a3a; color: #ffffff; border: 2px solid #555555; border-radius: 5px; font-size: 18px; font-weight: bold; } QPushButton:hover { background-color: #4a4a4a; border-color: #00ff00; } QPushButton:pressed { background-color: #00ff00; color: #000000; }</string>
+                     </property>
+                     <property name="text">
+                      <string>-Y</string>
+                     </property>
+                    </widget>
+                   </item>
+                  </layout>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QWidget" name="zButtonsWidget" native="true">
+                  <layout class="QVBoxLayout" name="zButtonsLayout">
+                   <item>
+                    <widget class="QPushButton" name="btn_plus_z">
+                     <property name="minimumSize">
+                      <size>
+                       <width>80</width>
+                       <height>60</height>
+                      </size>
+                     </property>
+                     <property name="styleSheet">
+                      <string notr="true">QPushButton { background-color: #3a3a3a; color: #ffffff; border: 2px solid #555555; border-radius: 5px; font-size: 18px; font-weight: bold; } QPushButton:hover { background-color: #4a4a4a; border-color: #00ff00; } QPushButton:pressed { background-color: #00ff00; color: #000000; }</string>
+                     </property>
+                     <property name="text">
+                      <string>+Z</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <widget class="QPushButton" name="btn_minus_z">
+                     <property name="minimumSize">
+                      <size>
+                       <width>80</width>
+                       <height>60</height>
+                      </size>
+                     </property>
+                     <property name="styleSheet">
+                      <string notr="true">QPushButton { background-color: #3a3a3a; color: #ffffff; border: 2px solid #555555; border-radius: 5px; font-size: 18px; font-weight: bold; } QPushButton:hover { background-color: #4a4a4a; border-color: #00ff00; } QPushButton:pressed { background-color: #00ff00; color: #000000; }</string>
+                     </property>
+                     <property name="text">
+                      <string>-Z</string>
+                     </property>
+                    </widget>
+                   </item>
+                  </layout>
+                 </widget>
+                </item>
+               </layout>
+              </widget>
+             </item>
+             <item>
+              <widget class="QWidget" name="stepAndHomeWidget" native="true">
+               <layout class="QHBoxLayout" name="stepAndHomeLayout">
+                <item>
+                 <widget class="QComboBox" name="combo_step">
+                  <property name="minimumSize">
+                   <size>
+                    <width>100</width>
+                    <height>40</height>
+                   </size>
+                  </property>
+                  <property name="styleSheet">
+                   <string notr="true">QComboBox { background-color: #3a3a3a; color: #00ff00; border: 2px solid #555555; border-radius: 5px; padding: 5px 10px; font-size: 16px; } QComboBox::drop-down { border: none; } QComboBox QAbstractItemView { background-color: #2d2d2d; color: #00ff00; selection-background-color: #00ff00; selection-color: #000000; }</string>
+                  </property>
+                  <item>
+                   <property name="text">
+                    <string>0.001</string>
+                   </property>
+                  </item>
+                  <item>
+                   <property name="text">
+                    <string>0.01</string>
+                   </property>
+                  </item>
+                  <item>
+                   <property name="text">
+                    <string>0.1</string>
+                   </property>
+                  </item>
+                  <item>
+                   <property name="text">
+                    <string>1.0</string>
+                   </property>
+                  </item>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QPushButton" name="btn_home">
+                  <property name="minimumSize">
+                   <size>
+                    <width>100</width>
+                    <height>40</height>
+                   </size>
+                  </property>
+                  <property name="styleSheet">
+                   <string notr="true">QPushButton { background-color: #00aa00; color: #ffffff; border: 2px solid #00cc00; border-radius: 5px; font-size: 16px; font-weight: bold; } QPushButton:hover { background-color: #00cc00; } QPushButton:pressed { background-color: #008800; }</string>
+                  </property>
+                  <property name="text">
+                   <string>HOME</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QWidget" name="controlPanel" native="true">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+              <horstretch>1</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
+            <layout class="QVBoxLayout" name="controlLayout">
+             <property name="spacing">
+              <number>15</number>
+             </property>
+             <item>
+              <widget class="QRadioButton" name="radio_manual">
+               <property name="styleSheet">
+                <string notr="true">QRadioButton { color: #ffffff; font-size: 16px; spacing: 10px; } QRadioButton::indicator { width: 20px; height: 20px; } QRadioButton::indicator:unchecked { border: 2px solid #555555; border-radius: 10px; background-color: #3a3a3a; } QRadioButton::indicator:checked { border: 2px solid #00ff00; border-radius: 10px; background-color: #00ff00; }</string>
+               </property>
+               <property name="text">
+                <string>MANUAL</string>
+               </property>
+               <property name="checked">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QRadioButton" name="radio_mdi">
+               <property name="styleSheet">
+                <string notr="true">QRadioButton { color: #ffffff; font-size: 16px; spacing: 10px; } QRadioButton::indicator { width: 20px; height: 20px; } QRadioButton::indicator:unchecked { border: 2px solid #555555; border-radius: 10px; background-color: #3a3a3a; } QRadioButton::indicator:checked { border: 2px solid #00ff00; border-radius: 10px; background-color: #00ff00; }</string>
+               </property>
+               <property name="text">
+                <string>MDI</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QRadioButton" name="radio_auto">
+               <property name="styleSheet">
+                <string notr="true">QRadioButton { color: #ffffff; font-size: 16px; spacing: 10px; } QRadioButton::indicator { width: 20px; height: 20px; } QRadioButton::indicator:unchecked { border: 2px solid #555555; border-radius: 10px; background-color: #3a3a3a; } QRadioButton::indicator:checked { border: 2px solid #00ff00; border-radius: 10px; background-color: #00ff00; }</string>
+               </property>
+               <property name="text">
+                <string>AUTO</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <spacer name="verticalSpacer">
+               <property name="orientation">
+                <enum>Qt::Orientation::Vertical</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>20</width>
+                 <height>40</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+             <item>
+              <widget class="QLabel" name="label_feed_title">
+               <property name="styleSheet">
+                <string notr="true">QLabel { color: #ffffff; font-size: 14px; font-weight: bold; }</string>
+               </property>
+               <property name="text">
+                <string>FEED OVERRIDE</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QWidget" name="feedWidget" native="true">
+               <layout class="QHBoxLayout" name="feedLayout">
+                <item>
+                 <widget class="QSlider" name="slider_feed">
+                  <property name="styleSheet">
+                   <string notr="true">QSlider::groove:horizontal { border: 1px solid #555555; height: 8px; background: #3a3a3a; border-radius: 4px; } QSlider::handle:horizontal { background: #00ff00; border: 1px solid #00cc00; width: 18px; margin: -6px 0; border-radius: 9px; }</string>
+                  </property>
+                  <property name="minimum">
+                   <number>0</number>
+                  </property>
+                  <property name="maximum">
+                   <number>150</number>
+                  </property>
+                  <property name="value">
+                   <number>100</number>
+                  </property>
+                  <property name="orientation">
+                   <enum>Qt::Orientation::Horizontal</enum>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QLabel" name="label_feed_value">
+                  <property name="styleSheet">
+                   <string notr="true">QLabel { color: #ffffff; font-size: 16px; }</string>
+                  </property>
+                  <property name="text">
+                   <string>100%</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QWidget" name="bottomPanel" native="true">
+         <layout class="QHBoxLayout" name="bottomLayout">
+          <item>
+           <widget class="QPushButton" name="btn_emergency">
+            <property name="minimumSize">
+             <size>
+              <width>180</width>
+              <height>100</height>
+             </size>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">QPushButton { background-color: #ff0000; color: #ffffff; font-size: 20px; font-weight: bold; border: 4px solid #cc0000; border-radius: 10px; } QPushButton:hover { background-color: #ff3333; } QPushButton:pressed { background-color: #cc0000; }</string>
+            </property>
+            <property name="text">
+             <string>EMERGENCY
+STOP</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="horizontalSpacer">
+            <property name="orientation">
+             <enum>Qt::Orientation::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QWidget" name="rightPanel" native="true">
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+        <horstretch>1</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QWidget#rightPanel { background-color: #1e1e1e; border: 2px solid #333333; border-radius: 5px; }</string>
+      </property>
+      <layout class="QVBoxLayout" name="rightPanelLayout">
+       <item>
+        <widget class="QLabel" name="label_log_title">
+         <property name="styleSheet">
+          <string notr="true">QLabel { color: #00ff00; font-size: 16px; font-weight: bold; font-family: &quot;Consolas&quot;, monospace; padding: 5px; }</string>
+         </property>
+         <property name="text">
+          <string>EVENT LOG</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QListWidget" name="list_log">
+         <property name="styleSheet">
+          <string notr="true">QListWidget { background-color: #000000; color: #00ff00; font-family: &quot;Consolas&quot;, monospace; font-size: 13px; border: none; } QListWidget::item { padding: 3px; }</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

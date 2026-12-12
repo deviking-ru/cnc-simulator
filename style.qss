@@ -1,0 +1,122 @@
+
+QWidget {
+    background-color: #1e1e1e;
+    color: #00ff00;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 14px;
+}
+
+QMainWindow {
+    background-color: #2d2d2d;
+}
+
+/* Экран координат */
+QLabel#label_x, QLabel#label_y, QLabel#label_z {
+    background-color: #000000;
+    color: #00ff00;
+    font-size: 24px;
+    font-weight: bold;
+    padding: 10px;
+    border: 2px solid #333333;
+    border-radius: 5px;
+}
+
+/* Кнопки Jog */
+QPushButton {
+    background-color: #3a3a3a;
+    color: #ffffff;
+    border: 2px solid #555555;
+    border-radius: 5px;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+QPushButton:hover {
+    background-color: #4a4a4a;
+    border-color: #00ff00;
+}
+
+QPushButton:pressed {
+    background-color: #00ff00;
+    color: #000000;
+}
+
+/* Аварийная кнопка */
+QPushButton#btn_emergency {
+    background-color: #ff0000;
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: bold;
+    border: 3px solid #cc0000;
+    min-width: 150px;
+    min-height: 80px;
+}
+
+QPushButton#btn_emergency:hover {
+    background-color: #ff3333;
+}
+
+QPushButton#btn_emergency[active="true"] {
+    background-color: #cc0000;
+    border-color: #ff0000;
+}
+
+/* Слайдер override */
+QSlider::groove:horizontal {
+    border: 1px solid #555555;
+    height: 8px;
+    background: #3a3a3a;
+    border-radius: 4px;
+}
+
+QSlider::handle:horizontal {
+    background: #00ff00;
+    border: 1px solid #00cc00;
+    width: 18px;
+    margin: -6px 0;
+    border-radius: 9px;
+}
+
+/* Комбобокс шага */
+QComboBox {
+    background-color: #3a3a3a;
+    color: #00ff00;
+    border: 2px solid #555555;
+    border-radius: 5px;
+    padding: 5px 10px;
+}
+
+QComboBox::drop-down {
+    border: none;
+}
+
+QComboBox QAbstractItemView {
+    background-color: #2d2d2d;
+    color: #00ff00;
+    selection-background-color: #00ff00;
+    selection-color: #000000;
+}
+
+/* Radio buttons */
+QRadioButton {
+    spacing: 10px;
+    color: #ffffff;
+}
+
+QRadioButton::indicator {
+    width: 20px;
+    height: 20px;
+}
+
+QRadioButton::indicator:unchecked {
+    border: 2px solid #555555;
+    border-radius: 10px;
+    background-color: #3a3a3a;
+}
+
+QRadioButton::indicator:checked {
+    border: 2px solid #00ff00;
+    border-radius: 10px;
+    background-color: #00ff00;
+}
