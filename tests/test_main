@@ -1,0 +1,159 @@
+"""
+test_main.py — UI-тесты для CNCPanel.
+Используем pytest-qt для симуляции кликов и проверки UI.
+"""
+import pytest
+from PySide6.QtWidgets import QApplication
+from main import CNCPanel
+from machine import MachineMode, MachineStatus
+
+
+@pytest.fixture
+def panel(qtbot):
+    """Создаёт окно CNCPanel и регистрирует его в qtbot."""
+    window = CNCPanel()
+    qtbot.addWidget(window)
+    return window
+
+
+class TestCNCPanelInit:
+    """Тесты инициализации окна."""
+
+    def test_window_is_visible(self, panel):
+        """Окно должно быть видимым после создания."""
+        assert panel.ui.isVisible()
+
+    def test_initial_coordinates_zero(self, panel):
+        """Начальные координаты — нули."""
+        assert panel.ui.label_x.text() == "X: 0.000"
+        assert panel.ui.label_y.text() == "Y: 0.000"
+        assert panel.ui.label_z.text() == "Z: 0.000"
+
+    def test_initial_status_idle(self, panel):
+        """Начальный статус — IDLE."""
+        assert "IDLE" in panel.ui.label_status.text()
+
+    def test_initial_mode_manual(self, panel):
+        """Начальный режим — MANUAL."""
+        assert panel.ui.radio_manual.isChecked()
+
+    def test_initial_feed_override_100(self, panel):
+        """Начальная подача — 100%."""
+        assert panel.ui.label_feed_value.text() == "100%"
+
+    def test_initial_log_has_two_entries(self, panel):
+        """В логе должны быть стартовые записи."""
+        assert panel.ui.list_log.count() >= 2
+
+
+class TestJogButtons:
+    """Тесты кнопок Jog."""
+
+    def test_click_plus_x_changes_coordinate(self, qtbot, panel):
+        qtbot.mouseClick(panel.ui.btn_plus_x, "left")
+        assert panel.ui.label_x.text() == "X: 0.100"
+
+    def test_click_minus_x_changes_coordinate(self, qtbot, panel):
+        qtbot.mouseClick(panel.ui.btn_minus_x, "left")
+        assert panel.ui.label_x.text() == "X: -0.100"
+
+    def test_click_plus_y_changes_coordinate(self, qtbot, panel):
+        qtbot.mouseClick(panel.ui.btn_plus_y, "left")
+        assert panel.ui.label_y.text() == "Y: 0.100"
+
+    def test_click_plus_z_changes_coordinate(self, qtbot, panel):
+        qtbot.mouseClick(panel.ui.btn_plus_z, "left")
+        assert panel.ui.label_z.text() == "Z: 0.100"
+
+    def test_multiple_jog_moves_accumulate(self, qtbot, panel):
+        qtbot.mouseClick(panel.ui.btn_plus_x, "left")
+        qtbot.mouseClick(panel.ui.btn_plus_x, "left")
+        assert panel.ui.label_x.text() == "X: 0.200"
+
+    def test_jog_adds_log_entry(self, qtbot, panel):
+        initial_count = panel.ui.list_log.count()
+        qtbot.mouseClick(panel.ui.btn_plus_x, "left")
+        assert panel.ui.list_log.count() == initial_count + 1
+
+
+class TestHomeButton:
+    """Тесты кнопки HOME."""
+
+    def test_home_resets_coordinates(self, qtbot, panel):
+        qtbot.mouseClick(panel.ui.btn_plus_x, "left")
+        qtbot.mouseClick(panel.ui.btn_plus_y, "left")
+        qtbot.mouseClick(panel.ui.btn_home, "left")
+        assert panel.ui.label_x.text() == "X: 0.000"
+        assert panel.ui.label_y.text() == "Y: 0.000"
+        assert panel.ui.label_z.text() == "Z: 0.000"
+
+
+class TestModeSwitching:
+    """Тесты переключения режимов."""
+
+    def test_switch_to_auto_mode(self, qtbot, panel):
+        qtbot.mouseClick(panel.ui.radio_auto, "left")
+        assert panel.ui.radio_auto.isChecked()
+
+    def test_switch_to_mdi_mode(self, qtbot, panel):
+        qtbot.mouseClick(panel.ui.radio_mdi, "left")
+        assert panel.ui.radio_mdi.isChecked()
+
+    def test_jog_buttons_disabled_in_auto(self, qtbot, panel):
+        """В AUTO режиме кнопки Jog блокируются."""
+        qtbot.mouseClick(panel.ui.radio_auto, "left")
+        assert panel.ui.btn_plus_x.isEnabled() is False
+        assert panel.ui.btn_minus_x.isEnabled() is False
+        assert panel.ui.btn_plus_y.isEnabled() is False
+
+
+class TestCycleStart:
+    """Тесты кнопки Cycle Start."""
+
+    def test_cycle_start_in_manual_logs_error(self, qtbot, panel):
+        """В MANUAL режиме Cycle Start должен вывести ошибку."""
+        initial_count = panel.ui.list_log.count()
+        qtbot.mouseClick(panel.ui.btn_cycle_start, "left")
+        # Должна появиться запись об ошибке
+        last_item = panel.ui.list_log.item(panel.ui.list_log.count() - 1).text()
+        assert "ошибка" in last_item.lower() or "Ошибка" in last_item
+
+    def test_cycle_start_in_auto_starts_program(self, qtbot, panel):
+        qtbot.mouseClick(panel.ui.radio_auto, "left")
+        qtbot.mouseClick(panel.ui.btn_cycle_start, "left")
+        assert "RUNNING" in panel.ui.label_status.text()
+
+
+class TestEmergencyStop:
+    """Тесты аварийной кнопки."""
+
+    def test_emergency_stop_changes_status(self, qtbot, panel):
+        qtbot.mouseClick(panel.ui.btn_emergency, "left")
+        assert "ALARM" in panel.ui.label_status.text()
+
+    def test_emergency_stop_blocks_jog(self, qtbot, panel):
+        """После аварийного стопа Jog не работает."""
+        qtbot.mouseClick(panel.ui.btn_emergency, "left")
+        qtbot.mouseClick(panel.ui.btn_plus_x, "left")
+        assert panel.ui.label_x.text() == "X: 0.000"
+
+    def test_emergency_stop_toggle_off(self, qtbot, panel):
+        qtbot.mouseClick(panel.ui.btn_emergency, "left")
+        qtbot.mouseClick(panel.ui.btn_emergency, "left")
+        assert "IDLE" in panel.ui.label_status.text()
+
+
+class TestFeedOverride:
+    """Тесты слайдера Feed Override."""
+
+    def test_slider_changes_feed_value(self, qtbot, panel):
+        panel.ui.slider_feed.setValue(120)
+        assert panel.ui.label_feed_value.text() == "120%"
+
+    def test_slider_minimum_zero(self, qtbot, panel):
+        panel.ui.slider_feed.setValue(0)
+        assert panel.ui.label_feed_value.text() == "0%"
+
+    def test_slider_maximum_150(self, qtbot, panel):
+        panel.ui.slider_feed.setValue(150)
+        assert panel.ui.label_feed_value.text() == "150%"

@@ -40,3 +40,9 @@ htmlcov/
 build/
 dist/
 *.egg
+
+# Тесты
+.pytest_cache/
+htmlcov/
+.coverage
+coverage.xml
