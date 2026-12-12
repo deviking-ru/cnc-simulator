@@ -1,122 +1,386 @@
-
 QWidget {
-    background-color: #1e1e1e;
-    color: #00ff00;
+    background-color: #1a1a1a;
+    color: #e0e0e0;
     font-family: "Consolas", "Courier New", monospace;
     font-size: 14px;
 }
 
 QMainWindow {
-    background-color: #2d2d2d;
+    background-color: #1a1a1a;
 }
 
-/* Экран координат */
+QWidget#droPanel {
+    background-color: #0f0f0f;
+    border: 2px solid #2a2a2a;
+    border-radius: 5px;
+    padding: 10px;
+}
+
+QLabel#label_x_title, QLabel#label_y_title, QLabel#label_z_title {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
 QLabel#label_x, QLabel#label_y, QLabel#label_z {
     background-color: #000000;
     color: #00ff00;
-    font-size: 24px;
+    font-size: 32px;
     font-weight: bold;
+    font-family: "Consolas", monospace;
     padding: 10px;
     border: 2px solid #333333;
     border-radius: 5px;
+    letter-spacing: 2px;
 }
 
-/* Кнопки Jog */
-QPushButton {
-    background-color: #3a3a3a;
-    color: #ffffff;
-    border: 2px solid #555555;
-    border-radius: 5px;
-    padding: 10px 20px;
-    font-size: 16px;
+/* ===== ИНДИКАТОР СТАТУСА ===== */
+QLabel#label_status {
+    background-color: #0f0f0f;
+    color: #00ff00;
+    font-size: 18px;
     font-weight: bold;
+    font-family: "Consolas", monospace;
+    padding: 8px;
+    border: 2px solid #2a2a2a;
+    border-radius: 5px;
+    letter-spacing: 2px;
 }
 
-QPushButton:hover {
-    background-color: #4a4a4a;
+QLabel#label_status[status="idle"] {
+    color: #00ff00;
+}
+
+QLabel#label_status[status="running"] {
+    color: #00bfff;
+}
+
+QLabel#label_status[status="feed hold"] {
+    color: #ffff00;
+}
+
+QLabel#label_status[status="alarm"] {
+    color: #ff0000;
+}
+
+/* ===== КНОПКИ JOG ===== */
+QPushButton#btn_plus_x, QPushButton#btn_minus_x,
+QPushButton#btn_plus_y, QPushButton#btn_minus_y,
+QPushButton#btn_plus_z, QPushButton#btn_minus_z {
+    background-color: #2a2a2a;
+    color: #ffffff;
+    border: 2px solid #444444;
+    border-radius: 6px;
+    font-size: 18px;
+    font-weight: bold;
+    min-width: 80px;
+    min-height: 60px;
+}
+
+QPushButton#btn_plus_x:hover, QPushButton#btn_minus_x:hover,
+QPushButton#btn_plus_y:hover, QPushButton#btn_minus_y:hover,
+QPushButton#btn_plus_z:hover, QPushButton#btn_minus_z:hover {
+    background-color: #333333;
     border-color: #00ff00;
 }
 
-QPushButton:pressed {
+QPushButton#btn_plus_x:pressed, QPushButton#btn_minus_x:pressed,
+QPushButton#btn_plus_y:pressed, QPushButton#btn_minus_y:pressed,
+QPushButton#btn_plus_z:pressed, QPushButton#btn_minus_z:pressed {
     background-color: #00ff00;
     color: #000000;
 }
 
-/* Аварийная кнопка */
-QPushButton#btn_emergency {
-    background-color: #ff0000;
+/* ЗАБЛОКИРОВАННЫЕ JOG КНОПКИ (серые) */
+QPushButton#btn_plus_x:disabled, QPushButton#btn_minus_x:disabled,
+QPushButton#btn_plus_y:disabled, QPushButton#btn_minus_y:disabled,
+QPushButton#btn_plus_z:disabled, QPushButton#btn_minus_z:disabled {
+    background-color: #1a1a1a;
+    color: #555555;
+    border-color: #333333;
+}
+
+/* ===== КНОПКА HOME ===== */
+QPushButton#btn_home {
+    background-color: #008800;
     color: #ffffff;
-    font-size: 20px;
+    border: 2px solid #00aa00;
+    border-radius: 5px;
+    font-size: 16px;
     font-weight: bold;
-    border: 3px solid #cc0000;
-    min-width: 150px;
-    min-height: 80px;
+    min-width: 100px;
+    min-height: 40px;
+}
+
+QPushButton#btn_home:hover {
+    background-color: #00aa00;
+}
+
+QPushButton#btn_home:pressed {
+    background-color: #006600;
+}
+
+QPushButton#btn_home:disabled {
+    background-color: #1a1a1a;
+    color: #555555;
+    border-color: #333333;
+}
+
+/* ===== CYCLE START (зелёная) ===== */
+QPushButton#btn_cycle_start {
+    background-color: #008800;
+    color: #ffffff;
+    border: 3px solid #00aa00;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+QPushButton#btn_cycle_start:hover {
+    background-color: #00aa00;
+    border-color: #00cc00;
+}
+
+QPushButton#btn_cycle_start:pressed {
+    background-color: #006600;
+}
+
+/* ===== FEED HOLD (жёлтая) ===== */
+QPushButton#btn_feed_hold {
+    background-color: #ccaa00;
+    color: #000000;
+    border: 3px solid #ffcc00;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+QPushButton#btn_feed_hold:hover {
+    background-color: #ffcc00;
+}
+
+QPushButton#btn_feed_hold:pressed {
+    background-color: #aa8800;
+}
+
+/* ===== EMERGENCY STOP (красная с "зеброй") ===== */
+QPushButton#btn_emergency {
+    background-color: qradialgradient(cx:0.5, cy:0.4, radius:0.6,
+        fx:0.5, fy:0.3,
+        stop:0 #ff3333, stop:0.5 #cc0000, stop:1 #880000);
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: bold;
+    border: 8px solid transparent;
+    border-image: repeating-linear-gradient(
+        45deg,
+        #ffcc00 0px, #ffcc00 10px,
+        #000000 10px, #000000 20px
+    ) 8;
+    border-radius: 50%;
+    letter-spacing: 1px;
 }
 
 QPushButton#btn_emergency:hover {
-    background-color: #ff3333;
+    background-color: qradialgradient(cx:0.5, cy:0.4, radius:0.6,
+        fx:0.5, fy:0.3,
+        stop:0 #ff5555, stop:0.5 #dd0000, stop:1 #990000);
 }
 
-QPushButton#btn_emergency[active="true"] {
-    background-color: #cc0000;
-    border-color: #ff0000;
+QPushButton#btn_emergency:pressed {
+    background-color: qradialgradient(cx:0.5, cy:0.6, radius:0.6,
+        fx:0.5, fy:0.7,
+        stop:0 #aa0000, stop:1 #660000);
 }
 
-/* Слайдер override */
+/* Мигание при активации (ярко-жёлтый) */
+QPushButton#btn_emergency[blinking="true"] {
+    background-color: qradialgradient(cx:0.5, cy:0.4, radius:0.6,
+        fx:0.5, fy:0.3,
+        stop:0 #ffff00, stop:0.5 #ffcc00, stop:1 #ff9900);
+    border-image: repeating-linear-gradient(
+        45deg,
+        #ffff00 0px, #ffff00 10px,
+        #ff6600 10px, #ff6600 20px
+    ) 8;
+}
+
+/* ===== ЗАБЛОКИРОВАННЫЕ КНОПКИ ===== */
+QPushButton:disabled {
+    background-color: #1a1a1a;
+    color: #555555;
+    border-color: #333333;
+}
+
+/* ===== RADIO BUTTONS ===== */
+QRadioButton {
+    color: #ffffff;
+    font-size: 16px;
+    spacing: 12px;
+    padding: 5px;
+}
+
+QRadioButton::indicator {
+    width: 22px;
+    height: 22px;
+    border-radius: 11px;
+}
+
+QRadioButton::indicator:unchecked {
+    border: 2px solid #555555;
+    background-color: #2a2a2a;
+}
+
+QRadioButton::indicator:checked {
+    border: 2px solid #00ff00;
+    background-color: #00ff00;
+}
+
+QRadioButton::indicator:checked:hover {
+    border-color: #00ff00;
+    background-color: #33ff33;
+}
+
+/* ===== FEED OVERRIDE ===== */
+QLabel#label_feed_title {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+QLabel#label_feed_value {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: bold;
+    min-width: 50px;
+}
+
 QSlider::groove:horizontal {
-    border: 1px solid #555555;
-    height: 8px;
-    background: #3a3a3a;
-    border-radius: 4px;
+    border: 1px solid #444444;
+    height: 6px;
+    background: #0f0f0f;
+    border-radius: 3px;
 }
 
 QSlider::handle:horizontal {
     background: #00ff00;
     border: 1px solid #00cc00;
-    width: 18px;
-    margin: -6px 0;
-    border-radius: 9px;
+    width: 20px;
+    height: 20px;
+    margin: -8px 0;
+    border-radius: 2px;
 }
 
-/* Комбобокс шага */
+QSlider::handle:horizontal:hover {
+    background: #33ff33;
+}
+
+/* ===== COMBOBOX (выбор шага) ===== */
 QComboBox {
-    background-color: #3a3a3a;
-    color: #00ff00;
-    border: 2px solid #555555;
+    background-color: #0f0f0f;
+    color: #ffffff;
+    border: 2px solid #444444;
     border-radius: 5px;
     padding: 5px 10px;
+    font-size: 16px;
+    min-width: 100px;
+    min-height: 40px;
 }
 
 QComboBox::drop-down {
     border: none;
+    width: 30px;
+}
+
+QComboBox::down-arrow {
+    image: none;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 8px solid #ffffff;
+    margin-right: 8px;
 }
 
 QComboBox QAbstractItemView {
-    background-color: #2d2d2d;
-    color: #00ff00;
+    background-color: #1a1a1a;
+    color: #ffffff;
     selection-background-color: #00ff00;
     selection-color: #000000;
+    border: 1px solid #444444;
 }
 
-/* Radio buttons */
-QRadioButton {
-    spacing: 10px;
-    color: #ffffff;
+/* ===== EVENT LOG ===== */
+QWidget#rightPanel {
+    background-color: #0f0f0f;
+    border: 2px solid #2a2a2a;
+    border-radius: 5px;
 }
 
-QRadioButton::indicator {
-    width: 20px;
-    height: 20px;
+QLabel#label_log_title {
+    color: #00ff00;
+    font-size: 16px;
+    font-weight: bold;
+    font-family: "Consolas", monospace;
+    padding: 8px;
+    letter-spacing: 2px;
+    border-bottom: 1px solid #2a2a2a;
 }
 
-QRadioButton::indicator:unchecked {
-    border: 2px solid #555555;
-    border-radius: 10px;
-    background-color: #3a3a3a;
+QListWidget#list_log {
+    background-color: #0a0a0a;
+    color: #00ff00;
+    font-family: "Consolas", monospace;
+    font-size: 13px;
+    border: none;
+    padding: 5px;
 }
 
-QRadioButton::indicator:checked {
-    border: 2px solid #00ff00;
-    border-radius: 10px;
-    background-color: #00ff00;
+QListWidget#list_log::item {
+    padding: 3px 5px;
+    border-bottom: 1px solid #1a1a1a;
+}
+
+QListWidget#list_log::item:selected {
+    background-color: #1a3a1a;
+    color: #00ff00;
+}
+
+/* ===== СКРОЛЛБАРЫ ===== */
+QScrollBar:vertical {
+    background: #0f0f0f;
+    width: 12px;
+    border: none;
+}
+
+QScrollBar::handle:vertical {
+    background: #444444;
+    border-radius: 6px;
+    min-height: 20px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background: #00ff00;
+}
+
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    height: 0px;
+}
+
+QScrollBar:horizontal {
+    background: #0f0f0f;
+    height: 12px;
+    border: none;
+}
+
+QScrollBar::handle:horizontal {
+    background: #444444;
+    border-radius: 6px;
+    min-width: 20px;
+}
+
+QScrollBar::handle:horizontal:hover {
+    background: #00ff00;
 }
